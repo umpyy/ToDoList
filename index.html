@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List - Mahasiswa Unindra</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div class="title">To-Do List!</div>
+    </div>
+    <div class="welcome">
+      <div class="small">Selamat datang!</div>
+      <div class="big">Mahasiswa Unindra!</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- stats -->
+    <section class="stats">
+      <div class="card stat blue">
+        <div class="stat-title">Total Tugas</div>
+        <div class="stat-value" id="count-total">0</div>
+        <div class="stat-icon">🗂️</div>
+      </div>
+
+      <div class="card stat green">
+        <div class="stat-title">Selesai</div>
+        <div class="stat-value" id="count-done">0</div>
+        <div class="stat-icon">✔️</div>
+      </div>
+
+      <div class="card stat yellow">
+        <div class="stat-title">Menunggu</div>
+        <div class="stat-value" id="count-pending">0</div>
+        <div class="stat-icon">⏳</div>
+      </div>
+
+      <div class="card stat red">
+        <div class="stat-title">Deadline Dekat</div>
+        <div class="stat-value" id="count-deadline">0</div>
+        <div class="stat-icon">⚠️</div>
+      </div>
+    </section>
+
+    <!-- action & filters -->
+    <section class="controls">
+      <div class="left-actions">
+        <button id="btn-add" class="btn add">＋ Tambah Tugas</button>
+        <button id="btn-clear" class="btn danger">🗑 Hapus Semua</button>
+      </div>
+
+      <div class="filters">
+        <select id="filter-category" class="select">
+          <option value="all">Semua Kategori</option>
+          <option value="Kuliah">Kuliah</option>
+          <option value="Praktikum">Praktikum</option>
+          <option value="UKM">UKM</option>
+        </select>
+
+        <select id="filter-priority" class="select">
+          <option value="all">Semua Prioritas</option>
+          <option value="Tinggi">Tinggi</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Rendah">Rendah</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- list -->
+    <section class="task-area">
+      <h3 class="section-title">Daftar Tugas</h3>
+      <div id="task-list" class="task-list empty">
+        <div class="empty-state">
+          <div class="icon">📋</div>
+          <div class="text-1">Belum ada tugas</div>
+          <div class="text-2">Mulai tambahkan tugas pertama Anda!</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- modal add/edit -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <h3>Tambah Tugas Baru</h3>
+      <form id="task-form">
+        <label>Judul Tugas
+          <input id="title" type="text" placeholder="Masukkan judul tugas..." required />
+        </label>
+
+        <label>Deskripsi
+          <textarea id="desc" placeholder="Deskripsi tugas (opsional)"></textarea>
+        </label>
+
+        <div class="row">
+          <label>Kategori
+            <select id="category">
+              <option value="Kuliah">Kuliah</option>
+              <option value="Praktikum">Praktikum</option>
+              <option value="UKM">UKM</option>
+            </select>
+          </label>
+
+          <label>Prioritas
+            <select id="priority">
+              <option value="Rendah">Rendah</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Tinggi">Tinggi</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Deadline
+          <input id="deadline" type="datetime-local" />
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn save">💾 Simpan</button>
+          <button type="button" class="btn neutral" id="btn-cancel">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
